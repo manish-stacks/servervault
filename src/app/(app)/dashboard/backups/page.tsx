@@ -70,8 +70,8 @@ export default function BackupsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Backups &amp; Restores</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Client-side AES-256-GCM encrypted archives streamed to R2/S3.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">Backups &amp; Restores</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Client-side AES-256-GCM encrypted archives streamed to R2/S3.</p>
         </div>
         <button className={btn} onClick={() => setShowNew(!showNew)}>
           <Play className="w-4 h-4" /> New Manual Backup
@@ -97,7 +97,7 @@ export default function BackupsPage() {
             <input className={`${inp} font-mono text-xs`} placeholder="Paths (comma-separated)" value={form.paths} onChange={(e) => setForm({ ...form, paths: e.target.value })} />
             <input className={`${inp} font-mono text-xs`} placeholder="Excludes (comma-separated)" value={form.excludes} onChange={(e) => setForm({ ...form, excludes: e.target.value })} />
           </div>
-          <label className="flex items-center gap-2 text-xs text-slate-300">
+          <label className="flex items-center gap-2 text-xs text-slate-700">
             <input type="checkbox" checked={form.includeEnv} onChange={(e) => setForm({ ...form, includeEnv: e.target.checked })} />
             Auto-discover and include .env files
           </label>
@@ -110,7 +110,7 @@ export default function BackupsPage() {
 
       <div className={`${card} p-0 overflow-x-auto`}>
         <table className="w-full text-sm">
-          <thead className="text-left text-xs uppercase text-slate-500 border-b border-white/[0.06]">
+          <thead className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
             <tr className="[&>th]:px-5 [&>th]:py-3.5">
               <th>Backup</th>
               <th>Server</th>
@@ -120,23 +120,23 @@ export default function BackupsPage() {
               <th className="text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-slate-200">
             {backups.length === 0 ? (
               <tr><td colSpan={6} className="p-8 text-center text-slate-500">No backup jobs yet.</td></tr>
             ) : (
               backups.map((b) => (
-                <tr key={b._id} className="hover:bg-white/[0.02] [&>td]:px-5 [&>td]:py-3.5">
+                <tr key={b._id} className="hover:bg-slate-50 [&>td]:px-5 [&>td]:py-3.5">
                   <td>
-                    <div className="font-medium text-white flex items-center gap-2">
+                    <div className="font-medium text-slate-900 flex items-center gap-2">
                       <Archive className="w-4 h-4 text-blue-400" />
                       {b.name}
                     </div>
                     <div className="text-xs text-slate-500">{new Date(b.createdAt).toLocaleString()}</div>
                   </td>
-                  <td className="text-xs text-slate-300">{b.server?.name || "—"}</td>
-                  <td className="text-xs font-mono text-slate-300">{fmtBytes(b.sizeBytes || 0)}</td>
+                  <td className="text-xs text-slate-700">{b.server?.name || "—"}</td>
+                  <td className="text-xs font-mono text-slate-700">{fmtBytes(b.sizeBytes || 0)}</td>
                   <td>{statusBadge(b.status)}</td>
-                  <td className="text-xs text-slate-400">{b.verifyStatus === "ok" ? "Verified" : "Unverified"}</td>
+                  <td className="text-xs text-slate-500">{b.verifyStatus === "ok" ? "Verified" : "Unverified"}</td>
                   <td className="text-right space-x-1.5 whitespace-nowrap">
                     {b.status === "success" && (
                       <>
@@ -161,12 +161,12 @@ export default function BackupsPage() {
 
       {restores.length > 0 && (
         <div className={`${card} space-y-3`}>
-          <h2 className="font-semibold text-white text-sm">Recent Restore Jobs</h2>
+          <h2 className="font-semibold text-slate-900 text-sm">Recent Restore Jobs</h2>
           <div className="space-y-2">
             {restores.slice(0, 10).map((r) => (
-              <div key={r._id} className="flex items-center justify-between text-xs bg-bg/60 border border-white/[0.05] rounded-xl px-4 py-2.5">
+              <div key={r._id} className="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
                 <span>{r.server?.name} ← {r.backup?.name || "Backup"}</span>
-                <span className="text-slate-400">{r.status} ({r.progress}%)</span>
+                <span className="text-slate-500">{r.status} ({r.progress}%)</span>
               </div>
             ))}
           </div>

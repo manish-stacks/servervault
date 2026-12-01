@@ -57,8 +57,8 @@ export default function ServersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Servers</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Manage Linux hosts connected via SSH.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">Servers</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Manage Linux hosts connected via SSH.</p>
         </div>
         <button className={btn} onClick={() => setShowAdd(!showAdd)}>
           <Plus className="w-4 h-4" />
@@ -74,7 +74,7 @@ export default function ServersPage() {
 
       {showAdd && (
         <form onSubmit={add} className={`${card} space-y-4`}>
-          <h2 className="font-semibold text-white">New Server</h2>
+          <h2 className="font-semibold text-slate-900">New Server</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <input className={inp} placeholder="Display name (e.g. web-01)" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             <input className={inp} placeholder="Hostname or IP" required value={form.host} onChange={(e) => setForm({ ...form, host: e.target.value })} />
@@ -122,7 +122,7 @@ export default function ServersPage() {
           <div className="p-10 text-center text-sm text-slate-500">No servers added yet.</div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-white/[0.06]">
+            <thead className="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200">
               <tr className="[&>th]:px-5 [&>th]:py-3.5">
                 <th>Server</th>
                 <th>Group</th>
@@ -132,25 +132,25 @@ export default function ServersPage() {
                 <th className="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-slate-200">
               {servers.map((s) => (
-                <tr key={s._id} className="hover:bg-white/[0.02] [&>td]:px-5 [&>td]:py-3.5">
+                <tr key={s._id} className="hover:bg-slate-50 [&>td]:px-5 [&>td]:py-3.5">
                   <td>
-                    <div className="font-medium text-white flex items-center gap-2">
-                      <ServerIcon className="w-4 h-4 text-slate-400" />
+                    <div className="font-medium text-slate-900 flex items-center gap-2">
+                      <ServerIcon className="w-4 h-4 text-slate-500" />
                       {s.name}
                     </div>
                     <div className="text-xs text-slate-500">{s.provider || "custom"}</div>
                   </td>
                   <td>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs bg-white/[0.06] text-slate-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">
                       {s.group || "default"}
                     </span>
                   </td>
-                  <td className="font-mono text-xs text-slate-300">
+                  <td className="font-mono text-xs text-slate-700">
                     {s.username}@{s.host}:{s.port}
                   </td>
-                  <td className="text-xs text-slate-400">{s.os || "—"}</td>
+                  <td className="text-xs text-slate-500">{s.os || "—"}</td>
                   <td>
                     {s.status === "online" ? (
                       <span className="inline-flex items-center gap-1 text-xs text-emerald-400">

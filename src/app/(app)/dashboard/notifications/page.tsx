@@ -20,8 +20,8 @@ export default function NotificationsPage() {
     <div className="space-y-6 max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Notifications</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Backup completions, threshold alerts, and system events.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">Notifications</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Backup completions, threshold alerts, and system events.</p>
         </div>
         <button className={btn2} onClick={markAll}>
           <CheckCheck className="w-4 h-4" /> Mark all read
@@ -37,10 +37,10 @@ export default function NotificationsPage() {
               <Bell className={`w-4 h-4 mt-0.5 shrink-0 ${n.level === "error" ? "text-red-400" : n.level === "warn" ? "text-amber-400" : "text-blue-400"}`} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-sm text-white">{n.title}</span>
+                  <span className="font-semibold text-sm text-slate-900">{n.title}</span>
                   <span className="text-[11px] text-slate-500">{new Date(n.createdAt).toLocaleString()}</span>
                 </div>
-                <p className="text-xs text-slate-400 mt-1">{n.body}</p>
+                <p className="text-xs text-slate-500 mt-1">{n.body}</p>
               </div>
             </div>
           ))

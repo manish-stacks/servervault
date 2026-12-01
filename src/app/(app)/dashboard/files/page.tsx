@@ -83,8 +83,8 @@ export default function FilesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">File Manager</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Streamed SFTP browser with unbuffered large file uploads.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">File Manager</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Streamed SFTP browser with unbuffered large file uploads.</p>
         </div>
         <select
           className={`${inp} w-64`}
@@ -133,7 +133,7 @@ export default function FilesPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase text-slate-500 border-b border-white/[0.06]">
+              <thead className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
                 <tr className="[&>th]:py-2.5 [&>th]:px-3">
                   <th>Name</th>
                   <th>Size</th>
@@ -141,18 +141,18 @@ export default function FilesPage() {
                   <th className="text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-slate-200">
                 {items.map((it) => {
                   const full = path === "/" ? `/${it.name}` : `${path}/${it.name}`;
                   return (
-                    <tr key={it.name} className="hover:bg-white/[0.02] [&>td]:py-2.5 [&>td]:px-3">
+                    <tr key={it.name} className="hover:bg-slate-50 [&>td]:py-2.5 [&>td]:px-3">
                       <td>
-                        <button onClick={() => openItem(it)} className="flex items-center gap-2 text-slate-200 hover:text-blue-400 cursor-pointer">
-                          {it.dir ? <Folder className="w-4 h-4 text-amber-400" /> : <FileText className="w-4 h-4 text-slate-400" />}
+                        <button onClick={() => openItem(it)} className="flex items-center gap-2 text-slate-800 hover:text-blue-400 cursor-pointer">
+                          {it.dir ? <Folder className="w-4 h-4 text-amber-400" /> : <FileText className="w-4 h-4 text-slate-500" />}
                           <span className="font-mono text-xs">{it.name}</span>
                         </button>
                       </td>
-                      <td className="text-xs text-slate-400">{it.dir ? "—" : fmtBytes(it.size)}</td>
+                      <td className="text-xs text-slate-500">{it.dir ? "—" : fmtBytes(it.size)}</td>
                       <td className="text-xs font-mono text-slate-500">{it.mode}</td>
                       <td className="text-right space-x-2">
                         {!it.dir && (

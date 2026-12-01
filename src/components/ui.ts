@@ -1,17 +1,17 @@
 export const card =
-  "bg-card/90 backdrop-blur rounded-2xl border border-white/[0.07] p-5 shadow-lg shadow-black/20";
+  "bg-card rounded-2xl border border-slate-200/80 p-5 shadow-sm shadow-slate-900/5";
 
 export const inp =
-  "w-full rounded-xl bg-bg/80 border border-white/10 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition";
+  "w-full rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition";
 
 export const btn =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-blue-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-blue-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer";
 
 export const btn2 =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 px-3.5 py-2 text-sm font-medium text-slate-200 disabled:opacity-50 transition cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 shadow-xs disabled:opacity-50 transition cursor-pointer";
 
 export const btnDanger =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-bad/15 hover:bg-bad/25 border border-bad/30 px-3.5 py-2 text-sm font-medium text-red-300 disabled:opacity-50 transition cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 px-3.5 py-2 text-sm font-medium text-red-600 disabled:opacity-50 transition cursor-pointer";
 
 export async function j(url: string, method = "GET", body?: unknown): Promise<any> {
   try {

@@ -36,8 +36,8 @@ export default function TeamPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Team &amp; Access</h1>
-        <p className="text-sm text-slate-400 mt-0.5">
+        <h1 className="text-2xl font-semibold text-slate-900">Team &amp; Access</h1>
+        <p className="text-sm text-slate-500 mt-0.5">
           Invite members, manage RBAC roles, and perform admin 2FA resets. Each account belongs to one organization.
         </p>
       </div>
@@ -45,7 +45,7 @@ export default function TeamPage() {
       {msg && <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">{msg}</div>}
 
       <div className={`${card} space-y-3`}>
-        <div className="flex items-center gap-2 font-semibold text-white text-sm">
+        <div className="flex items-center gap-2 font-semibold text-slate-900 text-sm">
           <UserPlus className="w-4 h-4 text-blue-400" /> Invite a Member
         </div>
         <div className="flex gap-2.5 flex-wrap">
@@ -72,15 +72,15 @@ export default function TeamPage() {
 
         {link && (
           <div className="text-xs space-y-1 pt-1">
-            <p className="text-slate-400">Share this single-use link (valid 7 days). Shown only once:</p>
-            <p className="font-mono break-all select-all bg-bg p-3 rounded-xl border border-white/10 text-blue-300">{link}</p>
+            <p className="text-slate-500">Share this single-use link (valid 7 days). Shown only once:</p>
+            <p className="font-mono break-all select-all bg-slate-50 p-3 rounded-xl border border-slate-200 text-blue-300">{link}</p>
           </div>
         )}
 
         {inv.length > 0 && (
           <div className="pt-2 space-y-2">
             {inv.map((i) => (
-              <div key={i._id} className="flex items-center justify-between text-xs border-t border-white/[0.06] pt-2 text-slate-300">
+              <div key={i._id} className="flex items-center justify-between text-xs border-t border-slate-200 pt-2 text-slate-700">
                 <span>
                   {i.email} · <span className="capitalize">{i.role}</span> · expires {new Date(i.expiresAt).toLocaleDateString()}
                 </span>
@@ -94,14 +94,14 @@ export default function TeamPage() {
       </div>
 
       <div className={`${card} p-0 overflow-x-auto`}>
-        <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2 text-sm font-semibold text-slate-900">
           <Users className="w-4 h-4 text-blue-400" /> Organization Members
         </div>
         {m === null ? (
           <p className="p-8 text-center text-sm text-slate-500">Loading members…</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase text-slate-500 border-b border-white/[0.06]">
+            <thead className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
               <tr className="[&>th]:px-5 [&>th]:py-3">
                 <th>Member</th>
                 <th>Role</th>
@@ -109,11 +109,11 @@ export default function TeamPage() {
                 <th className="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-slate-200">
               {m.map((x) => (
                 <tr key={x.id} className="[&>td]:px-5 [&>td]:py-3.5">
                   <td>
-                    <div className="font-medium text-white">{x.name}</div>
+                    <div className="font-medium text-slate-900">{x.name}</div>
                     <div className="text-xs text-slate-500">{x.email}</div>
                   </td>
                   <td>
@@ -128,7 +128,7 @@ export default function TeamPage() {
                         ))}
                       </select>
                     ) : (
-                      <span className="capitalize text-xs px-2.5 py-1 rounded-full bg-white/[0.06] text-slate-300">{x.role}</span>
+                      <span className="capitalize text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{x.role}</span>
                     )}
                   </td>
                   <td>

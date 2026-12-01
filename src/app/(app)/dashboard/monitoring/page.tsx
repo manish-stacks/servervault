@@ -44,8 +44,8 @@ export default function MonitoringPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">SSH-Based Monitoring</h1>
-          <p className="text-sm text-slate-400 mt-0.5">
+          <h1 className="text-2xl font-semibold text-slate-900">SSH-Based Monitoring</h1>
+          <p className="text-sm text-slate-500 mt-0.5">
             Agentless telemetry collected periodically over SSH — no remote daemon or agent required.
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function MonitoringPage() {
       </div>
 
       <div className={`${card} space-y-4`}>
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <Activity className="w-4 h-4 text-blue-400" /> Resource History
         </div>
         {chartData.length === 0 ? (
@@ -80,7 +80,7 @@ export default function MonitoringPage() {
       </div>
 
       <div className={`${card} space-y-3`}>
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <AlertTriangle className="w-4 h-4 text-amber-400" /> Alerts
         </div>
         {(data?.alerts || []).length === 0 ? (
@@ -90,9 +90,9 @@ export default function MonitoringPage() {
         ) : (
           <div className="space-y-2">
             {data.alerts.map((a: any) => (
-              <div key={a._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-bg/60 border border-white/[0.05] px-4 py-3 text-xs">
+              <div key={a._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs">
                 <div>
-                  <span className="font-semibold text-white">{a.server?.name}</span> · <span className="text-slate-300">{a.message}</span>
+                  <span className="font-semibold text-slate-900">{a.server?.name}</span> · <span className="text-slate-700">{a.message}</span>
                   <div className="text-slate-500 mt-0.5">{new Date(a.openedAt).toLocaleString()}</div>
                 </div>
                 {a.status === "open" ? (

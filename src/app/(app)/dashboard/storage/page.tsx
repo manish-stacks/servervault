@@ -43,8 +43,8 @@ export default function StoragePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Storage Providers</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Cloudflare R2 &amp; AWS S3 destinations for encrypted backup archives.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">Storage Providers</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Cloudflare R2 &amp; AWS S3 destinations for encrypted backup archives.</p>
         </div>
         <button className={btn} onClick={() => setShow(!show)}>
           <Plus className="w-4 h-4" /> Add Provider
@@ -68,7 +68,7 @@ export default function StoragePage() {
             <input className={inp} placeholder="Access Key ID" required value={form.accessKeyId} onChange={(e) => setForm({ ...form, accessKeyId: e.target.value })} />
             <input type="password" className={inp} placeholder="Secret Access Key" required value={form.secretAccessKey} onChange={(e) => setForm({ ...form, secretAccessKey: e.target.value })} />
           </div>
-          <label className="flex items-center gap-2 text-xs text-slate-300">
+          <label className="flex items-center gap-2 text-xs text-slate-700">
             <input type="checkbox" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} />
             Set as default storage provider
           </label>
@@ -85,11 +85,11 @@ export default function StoragePage() {
             <div className="flex items-center gap-3 min-w-0">
               <HardDrive className="w-5 h-5 text-indigo-400 shrink-0" />
               <div className="truncate">
-                <div className="font-semibold text-white flex items-center gap-2">
+                <div className="font-semibold text-slate-900 flex items-center gap-2">
                   {st.name}
                   {st.isDefault && <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-blue-300">Default</span>}
                 </div>
-                <div className="text-xs text-slate-400 font-mono truncate">{st.type.toUpperCase()} · {st.bucket}</div>
+                <div className="text-xs text-slate-500 font-mono truncate">{st.type.toUpperCase()} · {st.bucket}</div>
               </div>
             </div>
             <div className="flex items-center gap-2">

@@ -25,8 +25,8 @@ export default function SecurityPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Security &amp; 2FA</h1>
-        <p className="text-sm text-slate-400 mt-0.5">Manage TOTP two-factor authentication, password, and active sessions.</p>
+        <h1 className="text-2xl font-semibold text-slate-900">Security &amp; 2FA</h1>
+        <p className="text-sm text-slate-500 mt-0.5">Manage TOTP two-factor authentication, password, and active sessions.</p>
       </div>
 
       {msg && <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">{msg}</div>}
@@ -34,20 +34,20 @@ export default function SecurityPage() {
       {s && (
         <div className={`${card} space-y-4`}>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-semibold text-white text-sm">
+            <div className="flex items-center gap-2 font-semibold text-slate-900 text-sm">
               <ShieldCheck className="w-4 h-4 text-blue-400" /> Two-Factor Authentication (TOTP)
             </div>
-            <span className={`text-xs px-2.5 py-0.5 rounded-full ${s.twoFactor ? "bg-emerald-500/15 text-emerald-300" : "bg-white/10 text-slate-400"}`}>
+            <span className={`text-xs px-2.5 py-0.5 rounded-full ${s.twoFactor ? "bg-emerald-500/15 text-emerald-300" : "bg-slate-100 text-slate-500"}`}>
               {s.twoFactor ? "Enabled" : "Not enabled"}
             </span>
           </div>
 
-          <div className="rounded-xl bg-bg/70 border border-white/[0.06] p-3 text-xs text-slate-400 flex gap-2.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-500 flex gap-2.5">
             <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <span>
               ServerVault does not issue backup codes. If you lose your authenticator device, recovery is performed via an organization admin reset under{" "}
-              <strong className="text-slate-200">Team &amp; Access</strong> or by running{" "}
-              <code className="text-slate-200">npm run reset-2fa -- &lt;email&gt;</code> on the server.
+              <strong className="text-slate-800">Team &amp; Access</strong> or by running{" "}
+              <code className="text-slate-800">npm run reset-2fa -- &lt;email&gt;</code> on the server.
             </span>
           </div>
 
@@ -72,7 +72,7 @@ export default function SecurityPage() {
           ) : setup ? (
             <div className="space-y-3">
               <img src={setup.qr} alt="TOTP QR Code" className="w-44 h-44 bg-white p-1.5 rounded-xl" />
-              <p className="text-xs text-slate-400 break-all font-mono">Manual key: {setup.secret}</p>
+              <p className="text-xs text-slate-500 break-all font-mono">Manual key: {setup.secret}</p>
               <input className={inp} placeholder="Enter 6-digit code from authenticator app" value={code} onChange={(e) => setCode(e.target.value)} />
               <button
                 className={btn}
@@ -103,7 +103,7 @@ export default function SecurityPage() {
       )}
 
       <div className={`${card} space-y-3`}>
-        <div className="flex items-center gap-2 font-semibold text-white text-sm">
+        <div className="flex items-center gap-2 font-semibold text-slate-900 text-sm">
           <KeyRound className="w-4 h-4 text-blue-400" /> Change Password
         </div>
         <input className={inp} type="password" placeholder="Current password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} />
@@ -122,10 +122,10 @@ export default function SecurityPage() {
 
       <div className={`${card} flex items-center justify-between gap-4`}>
         <div>
-          <div className="font-semibold text-white text-sm flex items-center gap-2">
-            <LogOut className="w-4 h-4 text-slate-400" /> Active Sessions
+          <div className="font-semibold text-slate-900 text-sm flex items-center gap-2">
+            <LogOut className="w-4 h-4 text-slate-500" /> Active Sessions
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">Sign out everywhere except this browser.</p>
+          <p className="text-xs text-slate-500 mt-0.5">Sign out everywhere except this browser.</p>
         </div>
         <button
           className={btn2}

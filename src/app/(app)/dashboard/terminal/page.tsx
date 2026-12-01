@@ -108,7 +108,7 @@ function Tab({ server, active }: { server: any; active: boolean }) {
     <div className={active ? "flex flex-col h-full" : "hidden"}>
       <div className="flex items-center gap-3 text-xs py-2 px-1">
         <span className={`${c} font-medium`}>● {status}</span>
-        <span className="text-slate-400">{note}</span>
+        <span className="text-slate-500">{note}</span>
         <div className="ml-auto flex gap-1.5">
           <button className={`${btn2} py-1 px-2.5 text-xs`} onClick={() => api.current.copy?.()}>
             <Copy className="w-3.5 h-3.5" /> Copy
@@ -123,7 +123,7 @@ function Tab({ server, active }: { server: any; active: boolean }) {
           )}
         </div>
       </div>
-      <div ref={box} className="flex-1 min-h-0 rounded-xl overflow-hidden bg-bg border border-white/10 p-1.5" />
+      <div ref={box} className="flex-1 min-h-0 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 p-1.5" />
     </div>
   );
 }
@@ -160,7 +160,7 @@ export default function TerminalPage() {
       <div className="flex gap-2.5 items-center flex-wrap pb-3">
         <div className="flex items-center gap-2 mr-2">
           <TerminalIcon className="w-5 h-5 text-blue-400" />
-          <h1 className="text-xl font-semibold text-white">Web Terminal</h1>
+          <h1 className="text-xl font-semibold text-slate-900">Web Terminal</h1>
         </div>
         <select className={`${inp} w-64`} value={pick} onChange={(e) => setPick(e.target.value)}>
           <option value="">Select server…</option>
@@ -188,8 +188,8 @@ export default function TerminalPage() {
             onClick={() => setCur(t.id)}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-t-xl cursor-pointer border-t border-x ${
               cur === t.id
-                ? "bg-card border-white/10 text-white font-medium"
-                : "bg-side/60 border-transparent text-slate-400 hover:text-slate-200"
+                ? "bg-white border-slate-200 text-slate-900 font-medium"
+                : "bg-slate-50 border-transparent text-slate-500 hover:text-slate-900"
             }`}
           >
             <span>{t.server.name}</span>
@@ -206,11 +206,11 @@ export default function TerminalPage() {
         ))}
       </div>
 
-      <div className="flex-1 min-h-0 bg-card/90 border border-white/[0.07] rounded-b-2xl rounded-tr-2xl p-3">
+      <div className="flex-1 min-h-0 bg-white border border-slate-200 rounded-b-2xl rounded-tr-2xl p-3">
         {tabs.length === 0 ? (
-          <div className="h-full grid place-items-center text-center text-sm text-slate-400 p-6">
+          <div className="h-full grid place-items-center text-center text-sm text-slate-500 p-6">
             <div>
-              <p className="text-slate-200 font-medium mb-1">No active terminal tabs</p>
+              <p className="text-slate-800 font-medium mb-1">No active terminal tabs</p>
               <p className="text-xs text-slate-500">
                 Select a server above to open an encrypted SSH session over WebSocket. Sessions end after 15 minutes of inactivity or at the 8-hour limit.
               </p>

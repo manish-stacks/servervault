@@ -57,8 +57,8 @@ export default function SshConnectionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">SSH Connections</h1>
-        <p className="text-sm text-slate-400 mt-0.5">
+        <h1 className="text-2xl font-semibold text-slate-900">SSH Connections</h1>
+        <p className="text-sm text-slate-500 mt-0.5">
           Manage encrypted SSH credentials, rotate keys, and inspect pinned SHA-256 host key fingerprints.
         </p>
       </div>
@@ -77,12 +77,12 @@ export default function SshConnectionsPage() {
             <div key={s._id} className={`${card} space-y-4`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-white/[0.05] border border-white/10">
+                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
                     <KeyRound className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <div className="font-semibold text-white">{s.name}</div>
-                    <div className="text-xs font-mono text-slate-400">
+                    <div className="font-semibold text-slate-900">{s.name}</div>
+                    <div className="text-xs font-mono text-slate-500">
                       ssh {s.username}@{s.host} -p {s.port} ({s.authMethod})
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export default function SshConnectionsPage() {
               </div>
 
               {editing === s._id && (
-                <div className="pt-3 border-t border-white/[0.06] space-y-3">
+                <div className="pt-3 border-t border-slate-200 space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input className={inp} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="SSH Username" />
                     <input className={inp} value={port} onChange={(e) => setPort(e.target.value)} placeholder="Port" />

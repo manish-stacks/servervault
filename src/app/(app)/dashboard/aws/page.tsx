@@ -43,8 +43,8 @@ export default function AwsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">AWS Discovery</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Read-only EC2 discovery using encrypted IAM credentials.</p>
+          <h1 className="text-2xl font-semibold text-slate-900">AWS Discovery</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Read-only EC2 discovery using encrypted IAM credentials.</p>
         </div>
         <button className={btn} onClick={() => setShowAdd(!showAdd)}>
           <Plus className="w-4 h-4" /> Connect AWS Account
@@ -74,8 +74,8 @@ export default function AwsPage() {
             <div className="flex items-center gap-3 min-w-0">
               <Cloud className="w-5 h-5 text-amber-400 shrink-0" />
               <div className="truncate">
-                <div className="font-semibold text-white truncate">{a.alias}</div>
-                <div className="text-xs text-slate-400 font-mono truncate">{a.accountId} · {a.region}</div>
+                <div className="font-semibold text-slate-900 truncate">{a.alias}</div>
+                <div className="text-xs text-slate-500 font-mono truncate">{a.accountId} · {a.region}</div>
               </div>
             </div>
             <div className="flex gap-2">
@@ -93,7 +93,7 @@ export default function AwsPage() {
       {instances.length > 0 && (
         <div className={`${card} p-0 overflow-x-auto`}>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase text-slate-500 border-b border-white/[0.06]">
+            <thead className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
               <tr className="[&>th]:px-5 [&>th]:py-3">
                 <th>Name</th>
                 <th>Instance ID</th>
@@ -103,15 +103,15 @@ export default function AwsPage() {
                 <th>Private IP</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-slate-200">
               {instances.map((i) => (
                 <tr key={i.id} className="[&>td]:px-5 [&>td]:py-3">
-                  <td className="font-medium text-white">{i.name}</td>
-                  <td className="font-mono text-xs text-slate-400">{i.id}</td>
-                  <td className="text-xs text-slate-300">{i.type}</td>
+                  <td className="font-medium text-slate-900">{i.name}</td>
+                  <td className="font-mono text-xs text-slate-500">{i.id}</td>
+                  <td className="text-xs text-slate-700">{i.type}</td>
                   <td className="text-xs">{i.state}</td>
-                  <td className="font-mono text-xs text-slate-300">{i.publicIp || "—"}</td>
-                  <td className="font-mono text-xs text-slate-400">{i.privateIp || "—"}</td>
+                  <td className="font-mono text-xs text-slate-700">{i.publicIp || "—"}</td>
+                  <td className="font-mono text-xs text-slate-500">{i.privateIp || "—"}</td>
                 </tr>
               ))}
             </tbody>

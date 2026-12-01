@@ -39,10 +39,10 @@ export default function HealthOverview() {
       <div className={`${card} xl:col-span-2 flex flex-col`}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-blue-400" />
-            <h2 className="font-semibold text-sm text-white">SSH-Based Resource Utilization</h2>
+            <Activity className="w-4 h-4 text-blue-600" />
+            <h2 className="font-semibold text-sm text-slate-900">SSH-Based Resource Utilization</h2>
           </div>
-          <Link href="/dashboard/monitoring" className="text-xs text-blue-400 hover:underline">
+          <Link href="/dashboard/monitoring" className="text-xs text-blue-600 hover:underline font-medium">
             Full telemetry →
           </Link>
         </div>
@@ -57,9 +57,9 @@ export default function HealthOverview() {
                 <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" fontSize={12} domain={[0, 100]} unit="%" tickLine={false} axisLine={false} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#0f172a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, fontSize: 12 }}
+                  contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, fontSize: 12, color: "#0f172a", boxShadow: "0 4px 12px rgba(15,23,42,0.08)" }}
                 />
-                <Bar dataKey="cpu" name="CPU %" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="cpu" name="CPU %" fill="#2563eb" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="mem" name="Mem %" fill="#10b981" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="disk" name="Disk %" fill="#f59e0b" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -71,37 +71,37 @@ export default function HealthOverview() {
       <div className={`${card} flex flex-col`}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
-            <h2 className="font-semibold text-sm text-white">Open Alerts ({openAlerts.length})</h2>
+            <AlertTriangle className="w-4 h-4 text-amber-500" />
+            <h2 className="font-semibold text-sm text-slate-900">Open Alerts ({openAlerts.length})</h2>
           </div>
-          <Link href="/dashboard/monitoring" className="text-xs text-slate-400 hover:text-white">
+          <Link href="/dashboard/monitoring" className="text-xs text-slate-500 hover:text-slate-900 font-medium">
             Manage
           </Link>
         </div>
         {openAlerts.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
-            <CheckCircle2 className="w-8 h-8 text-emerald-400 mb-2" />
-            <p className="text-sm font-medium text-slate-200">All systems nominal</p>
+            <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-2" />
+            <p className="text-sm font-medium text-slate-800">All systems nominal</p>
             <p className="text-xs text-slate-500 mt-1">No active CPU, memory, disk, or reachability alerts.</p>
           </div>
         ) : (
           <div className="space-y-2.5 overflow-y-auto max-h-56">
             {openAlerts.slice(0, 6).map((a) => (
-              <div key={a._id} className="rounded-xl bg-bg/70 border border-white/5 p-3 text-xs">
+              <div key={a._id} className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-medium text-slate-200 flex items-center gap-1.5">
+                  <span className="font-medium text-slate-800 flex items-center gap-1.5">
                     <Server className="w-3.5 h-3.5 text-slate-400" />
                     {a.server?.name || "Server"}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
-                      a.severity === "critical" ? "bg-red-500/20 text-red-300" : "bg-amber-500/20 text-amber-300"
+                      a.severity === "critical" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"
                     }`}
                   >
                     {a.severity}
                   </span>
                 </div>
-                <p className="text-slate-400">{a.message}</p>
+                <p className="text-slate-600">{a.message}</p>
               </div>
             ))}
           </div>
