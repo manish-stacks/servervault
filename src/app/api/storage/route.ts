@@ -31,6 +31,9 @@ export async function POST(req: Request) {
   const parsed = Schema.safeParse(await req.json());
   if (!parsed.success) return bad(parsed.error.issues[0].message);
   const d = parsed.data;
+  if (d.type === "r2" && d.endpoint && /^[a-f0-9]{32}$/i.test(d.endpoint.trim())) {
+    d.endpoint = `https://${d.endpoint.trim()}.r2.cloudflarestorage.com`;
+  }
 
   // Verify bucket access before saving
   const client = createS3Client(d);

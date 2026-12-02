@@ -54,7 +54,7 @@ export default function ServerGroupsPage() {
       </div>
 
       {msg && (
-        <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">
+        <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-sm text-indigo-900 font-medium">
           {msg}
         </div>
       )}

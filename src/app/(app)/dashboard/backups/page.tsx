@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Archive, Play, ShieldCheck, RotateCcw, Trash2, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { Archive, Download, Play, ShieldCheck, RotateCcw, Trash2, CheckCircle2, XCircle, Clock } from "lucide-react";
 import { btn, btn2, btnDanger, card, fmtBytes, inp, j } from "@/components/ui";
 
 export default function BackupsPage() {
@@ -10,7 +10,7 @@ export default function BackupsPage() {
   const [storages, setStorages] = useState<any[]>([]);
   const [showNew, setShowNew] = useState(false);
   const [msg, setMsg] = useState("");
-  const [form, setForm] = useState({ server: "", storage: "", name: "", paths: "/var/www, /etc/nginx", excludes: "*/node_modules", includeEnv: true });
+  const [form, setForm] = useState({ server: "", storage: "", name: "", paths: "/var/www", excludes: "*/node_modules, */.git, */.next, */dist, */build, */.cache, */.npm, */.pm2, */.nvm, *.log", includeEnv: true });
 
   const load = () => {
     j("/api/backups").then((d) => Array.isArray(d) && setBackups(d));
@@ -78,7 +78,7 @@ export default function BackupsPage() {
         </button>
       </div>
 
-      {msg && <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">{msg}</div>}
+      {msg && <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-sm text-indigo-900 font-medium">{msg}</div>}
 
       {showNew && (
         <form onSubmit={start} className={`${card} space-y-3`}>
@@ -136,10 +136,17 @@ export default function BackupsPage() {
                   <td className="text-xs text-slate-700">{b.server?.name || "—"}</td>
                   <td className="text-xs font-mono text-slate-700">{fmtBytes(b.sizeBytes || 0)}</td>
                   <td>{statusBadge(b.status)}</td>
-                  <td className="text-xs text-slate-500">{b.verifyStatus === "ok" ? "Verified" : "Unverified"}</td>
+                  <td className="text-xs text-slate-500">{b.verifyStatus === "ok" || b.verified ? "Verified" : "Unverified"}</td>
                   <td className="text-right space-x-1.5 whitespace-nowrap">
                     {b.status === "success" && (
                       <>
+                        <a
+                          href={`/api/backups/${b._id}?download=1`}
+                          className={btn2}
+                          title="Download decrypted .tar.gz"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                        </a>
                         <button className={btn2} onClick={() => verify(b._id)} title="Verify integrity">
                           <ShieldCheck className="w-3.5 h-3.5" />
                         </button>

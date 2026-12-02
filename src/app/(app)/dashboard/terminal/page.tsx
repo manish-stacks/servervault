@@ -71,7 +71,7 @@ function Tab({ server, active }: { server: any; active: boolean }) {
         ws.onclose = () => setStatus((s) => (s === "connected" ? "closed" : s));
         ws.onerror = () => {
           setStatus("closed");
-          setNote("Cannot reach terminal gateway");
+          setNote("Cannot reach terminal gateway on :4001 — run `npm run terminal` (or `npm run dev:all`)");
         };
       };
 
@@ -123,7 +123,7 @@ function Tab({ server, active }: { server: any; active: boolean }) {
           )}
         </div>
       </div>
-      <div ref={box} className="flex-1 min-h-0 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 p-1.5" />
+      <div ref={box} className="flex-1 min-h-0 rounded-xl overflow-hidden bg-[#070b14] border border-slate-800 p-1.5" />
     </div>
   );
 }
@@ -137,7 +137,18 @@ export default function TerminalPage() {
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    j("/api/servers").then((d) => Array.isArray(d) && setServers(d));
+    j("/api/servers").then((d) => {
+      if (!Array.isArray(d)) return;
+      setServers(d);
+      const q = new URLSearchParams(location.search).get("server");
+      const target = (q && d.find((x: any) => x._id === q)) || (d.length === 1 ? d[0] : null);
+      if (target) {
+        setPick(target._id);
+        const id = ++n.current;
+        setTabs([{ id, server: target }]);
+        setCur(id);
+      }
+    });
   }, []);
 
   const open = () => {

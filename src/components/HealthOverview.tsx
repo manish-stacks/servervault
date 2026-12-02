@@ -39,10 +39,12 @@ export default function HealthOverview() {
       <div className={`${card} xl:col-span-2 flex flex-col`}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-blue-600" />
+            <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+              <Activity className="w-4 h-4" />
+            </div>
             <h2 className="font-semibold text-sm text-slate-900">SSH-Based Resource Utilization</h2>
           </div>
-          <Link href="/dashboard/monitoring" className="text-xs text-blue-600 hover:underline font-medium">
+          <Link href="/dashboard/monitoring" className="text-xs text-indigo-600 hover:text-indigo-700 hover:underline font-medium">
             Full telemetry →
           </Link>
         </div>
@@ -59,8 +61,8 @@ export default function HealthOverview() {
                 <Tooltip
                   contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, fontSize: 12, color: "#0f172a", boxShadow: "0 4px 12px rgba(15,23,42,0.08)" }}
                 />
-                <Bar dataKey="cpu" name="CPU %" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="mem" name="Mem %" fill="#10b981" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="cpu" name="CPU %" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="mem" name="Mem %" fill="#06b6d4" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="disk" name="Disk %" fill="#f59e0b" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

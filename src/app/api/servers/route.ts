@@ -41,6 +41,12 @@ export async function POST(req: Request) {
     return bad("SSH password is required for password authentication");
   }
 
+  const enc = encryptSecret(
+    d.authMethod === "password"
+      ? { password: d.password }
+      : { privateKey: d.privateKey, passphrase: d.passphrase || undefined }
+  );
+
   const server = await Server.create({
     org: a.s.org,
     name: d.name,
@@ -53,12 +59,6 @@ export async function POST(req: Request) {
     tags: d.tags,
     description: d.description,
   });
-
-  const enc = encryptSecret(
-    d.authMethod === "password"
-      ? { password: d.password }
-      : { privateKey: d.privateKey, passphrase: d.passphrase || undefined }
-  );
 
   await Credential.create({
     org: a.s.org,

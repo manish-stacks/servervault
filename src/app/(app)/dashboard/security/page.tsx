@@ -29,7 +29,7 @@ export default function SecurityPage() {
         <p className="text-sm text-slate-500 mt-0.5">Manage TOTP two-factor authentication, password, and active sessions.</p>
       </div>
 
-      {msg && <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">{msg}</div>}
+      {msg && <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-sm text-indigo-900 font-medium">{msg}</div>}
 
       {s && (
         <div className={`${card} space-y-4`}>

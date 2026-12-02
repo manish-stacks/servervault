@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { Readable } from "stream";
+import { DeleteObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { auth, audit, bad } from "@/lib/api";
+import { decryptSecret } from "@/lib/crypto";
+import { decryptStream } from "@/lib/streamcrypto";
 import { enqueueRestore, enqueueVerify } from "@/lib/queue";
 import { loadStorage } from "@/lib/storage";
 import { safeMember } from "@/lib/restore";
@@ -8,10 +11,40 @@ import { BackupJob, RestoreJob } from "@/models";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function GET(_: Request, { params }: Ctx) {
-  const a = await auth("viewer");
+export async function GET(req: Request, { params }: Ctx) {
+  const id = (await params).id;
+  const download = new URL(req.url).searchParams.get("download") === "1";
+  const a = await auth(download ? "operator" : "viewer");
   if ("err" in a) return a.err;
-  const job = await BackupJob.findOne({ _id: (await params).id, org: a.s.org })
+
+  if (download) {
+    const job: any = await BackupJob.findOne({ _id: id, org: a.s.org })
+      .select("+keyEnc.wrappedKey +keyEnc.data")
+      .lean();
+    if (!job || !job.objectKey || !job.storage || !job.keyEnc) {
+      return bad("Backup archive not available for download", 404);
+    }
+    const stor = await loadStorage(String(job.storage), a.s.org);
+    if (!stor) return bad("Storage provider missing", 404);
+
+    const dek = Buffer.from(decryptSecret<{ key: string }>(job.keyEnc).key, "base64");
+    const obj = await stor.client.send(new GetObjectCommand({ Bucket: stor.bucket, Key: job.objectKey }));
+    if (!obj.Body) return bad("Empty backup object", 502);
+
+    const src = obj.Body instanceof Readable ? obj.Body : Readable.fromWeb(obj.Body as any);
+    const dec = src.pipe(decryptStream(dek));
+    const safeName = String(job.name || "backup").replace(/[^A-Za-z0-9._-]/g, "_");
+    await audit(a.s, "backup.download", id);
+    return new Response(Readable.toWeb(dec) as any, {
+      headers: {
+        "Content-Type": "application/gzip",
+        "Content-Disposition": `attachment; filename="${safeName}.tar.gz"`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  const job = await BackupJob.findOne({ _id: id, org: a.s.org })
     .select("+manifest")
     .populate("server", "name host")
     .populate("storage", "name type bucket")

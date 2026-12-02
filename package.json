@@ -3,6 +3,7 @@
  "private": true,
  "scripts": {
   "dev": "next dev",
+  "dev:all": "node scripts/dev-all.mjs",
   "build": "next build",
   "start": "next start",
   "worker": "tsx --env-file=.env worker/index.ts",

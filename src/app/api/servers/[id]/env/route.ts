@@ -6,7 +6,7 @@ import { q } from "@/lib/backup";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-const ENV_ROOTS = ["/var/www", "/opt", "/srv", "/home", "/app"];
+const ENV_ROOTS = ["/var/www", "/opt", "/srv", "/home", "/app", "/root"];
 
 export async function GET(req: Request, { params }: Ctx) {
   const a = await auth("operator");

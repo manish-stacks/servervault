@@ -16,7 +16,16 @@ export default function EnvironmentManagerPage() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    j("/api/servers").then((d) => Array.isArray(d) && setServers(d));
+    j("/api/servers").then((d) => {
+      if (!Array.isArray(d)) return;
+      setServers(d);
+      const q = new URLSearchParams(location.search).get("server");
+      const target = (q && d.find((x: any) => x._id === q)) || (d.length === 1 ? d[0] : null);
+      if (target) {
+        setServerId(target._id);
+        scan(target._id);
+      }
+    });
   }, []);
 
   const scan = async (id = serverId) => {
@@ -30,7 +39,7 @@ export default function EnvironmentManagerPage() {
     setScanning(false);
     if (d.error) return setMsg(d.error);
     setFiles(d.files || []);
-    if (!d.files?.length) setMsg("No .env files found in /var/www, /opt, /srv, /home, or /app.");
+    if (!d.files?.length) setMsg("No .env files found in /var/www, /opt, /srv, /home, /app, or /root.");
   };
 
   const openFile = async (path: string) => {
@@ -100,7 +109,7 @@ export default function EnvironmentManagerPage() {
       </div>
 
       {msg && (
-        <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-2.5 text-sm text-blue-200">
+        <div className="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-sm text-indigo-900 font-medium">
           {msg}
         </div>
       )}

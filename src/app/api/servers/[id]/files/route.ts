@@ -4,7 +4,7 @@ import { pipeline } from "stream/promises";
 import { posix } from "path";
 import { auth, audit, bad } from "@/lib/api";
 import { csrfOk } from "@/lib/csrf";
-import { serverOpts, sshExec } from "@/lib/ssh";
+import { serverOpts, sshExec, sshStream } from "@/lib/ssh";
 import { q } from "@/lib/backup";
 import { openSftp, ls, stat, mkdir, rename, rmrf, readText, writeText, cleanPath, isProtected, isSecret } from "@/lib/sftp";
 type Ctx = { params: Promise<{ id: string }> };
@@ -20,6 +20,29 @@ export async function GET(req: Request, { params }: Ctx) {
   if (action === "search") {
     const term = u.searchParams.get("q") || ""; if (!/^[A-Za-z0-9._ -]{1,60}$/.test(term)) return bad("Invalid search term");
     try { const r = await sshExec(x.c.opts, `find ${q(path)} -xdev -maxdepth 6 -iname ${q(`*${term}*`)} 2>/dev/null | head -200`); return NextResponse.json({ results: r.out.split("\n").filter(Boolean) }); } catch (e) { return fail(e); }
+  }
+  if (action === "download-clean") {
+    if (path === "/" || /^\/(proc|sys|dev|boot)(\/|$)/.test(path)) return bad("Cannot archive this path");
+    const parent = posix.dirname(path);
+    const name = posix.basename(path);
+    const excludes = ["node_modules", ".git", ".next", "dist", "build", ".cache", ".turbo"]
+      .flatMap((d) => [`--exclude=${q(`*/${d}`)}`, `--exclude=${q(d)}`])
+      .join(" ");
+    const cmd = `tar czf - ${excludes} -C ${q(parent)} ${q(name)}`;
+    try {
+      const s = await sshStream(x.c.opts, cmd);
+      await audit(x.s, "file.download_clean", `${(await params).id}:${path}`);
+      const safeName = name.replace(/[^A-Za-z0-9._-]/g, "_") || "archive";
+      return new Response(Readable.toWeb(s.stdout) as any, {
+        headers: {
+          "Content-Type": "application/gzip",
+          "Content-Disposition": `attachment; filename="${safeName}.tar.gz"`,
+          "Cache-Control": "no-store",
+        },
+      });
+    } catch (e) {
+      return fail(e);
+    }
   }
   if ((action === "read" || action === "download") && isSecret(path)) return bad("Access to this file is blocked");
   const { sftp, close } = await openSftp(x.c.opts).catch((e) => ({ sftp: null as any, close: () => {}, e }));

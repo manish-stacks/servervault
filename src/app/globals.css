@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f8fafc;
-  --color-side: #ffffff;
+  --color-bg: #f1f5f9;
+  --color-side: #0b1120;
   --color-card: #ffffff;
-  --color-primary: #2563eb;
+  --color-primary: #4f46e5;
   --color-ok: #10b981;
   --color-warn: #f59e0b;
   --color-bad: #ef4444;
@@ -25,9 +25,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.16);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.28);
+  background: rgba(15, 23, 42, 0.32);
 }

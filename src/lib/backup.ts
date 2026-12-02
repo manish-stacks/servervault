@@ -46,7 +46,7 @@ function dumpCmd(c: any, pw: string, db: string) {
 }
 
 export function buildBackupScript(o: { paths: string[]; excludes: string[]; includeEnv: boolean; dumps: string[]; root?: string }) {
-  const roots = [...new Set(["/var/www", "/opt", "/srv", "/home", ...o.paths])].map(q).join(" ");
+  const roots = [...new Set(["/var/www", "/opt", "/srv", "/home", "/root", ...o.paths])].map(q).join(" ");
   const ex = o.excludes.map((e) => `--exclude=${q(e.replace(/^\//, ""))}`).join(" ");
   return [
     "set -o pipefail", `R=${q(o.root || "")}`, `T=$(mktemp -d /tmp/sv.XXXXXX)`, `trap 'rm -rf "$T"' EXIT`, `mkdir -p "$T/db"`,

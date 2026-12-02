@@ -15,7 +15,12 @@ export async function POST(req: Request) {
   if (!p.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   const email = p.data.email.toLowerCase();
   if (!(await rateLimit(`login:acct:${email}`, 8, 900))) return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
-  await db();
+  try {
+    await db();
+  } catch (err) {
+    console.error("Database connection failed in /api/auth/login:", err);
+    return NextResponse.json({ error: "Database connection failed. Please try again later." }, { status: 503 });
+  }
   const u: any = await User.findOne({ email }).select("+passwordHash");
   dummy ||= bcrypt.hashSync("servervault-dummy", 12);
   const ok = await bcrypt.compare(p.data.password, u?.passwordHash || dummy); // constant work whether or not the user exists
