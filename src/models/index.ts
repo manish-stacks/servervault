@@ -105,3 +105,5 @@ export const Invitation = m("Invitation", new Schema({
   expiresAt: { type: Date, index: { expireAfterSeconds: 0 } },
 }, opts));
 AuditLog.schema.index({ org: 1, createdAt: -1 }); BackupJob.schema.index({ org: 1, createdAt: -1 }); Notification.schema.index({ org: 1, createdAt: -1 }); ServerAlert.schema.index({ org: 1, openedAt: -1 });
+const notifTtlDays = Math.max(1, Number(process.env.NOTIFICATION_TTL_DAYS || 30) || 30);
+Notification.schema.index({ createdAt: 1 }, { expireAfterSeconds: notifTtlDays * 86400 });
